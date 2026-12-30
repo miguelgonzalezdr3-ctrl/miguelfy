@@ -20,6 +20,7 @@ body{margin:0;background:var(--case);color:var(--ink);font:16px/1.4 Lexend,syste
 aside img,aside svg{width:100%;max-height:100%;aspect-ratio:1;object-fit:contain;border-radius:6px}aside{height:100%;overflow:hidden}
 .row{display:flex;width:100%;height:var(--rh,44px);align-items:center;justify-content:space-between;gap:8px;border:0;background:none;color:inherit;font:500 16px/1.2 Lexend,system-ui,sans-serif;padding:0 14px;text-align:left;cursor:pointer}
 .row span{overflow:hidden}.row b,.row small{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{font-size:13px;opacity:.75}.row i{font-style:normal;font-size:13px;flex:none}
+.row span{flex:1}.th{flex:none;width:40px;height:40px;border-radius:4px;overflow:hidden;background:#2b1a1c26}.th img{width:100%;height:100%;object-fit:contain;display:block}.th.cara{border-radius:50%}.th.cara img{object-fit:cover}
 .row.on{background:var(--sel);color:#fff;border-radius:0 22px 22px 0}
 .now{height:100%;padding:6px 14px 2px 22px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
 .top{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:14px;align-items:center;min-height:0;height:100%}
@@ -155,9 +156,9 @@ async function find(){
  findV.state='Buscando…';draw();
  try{
   const j=await api('/search?'+new URLSearchParams({q,type:'track,artist,album,playlist',limit:10}));if(n!==fseq)return;
-  const ok=k=>(j[k]?.items||[]).filter(Boolean),tr=ok('tracks'),im=x=>x.images?.[0]?.url||'';
+  const ok=k=>(j[k]?.items||[]).filter(Boolean),tr=ok('tracks'),im=x=>x.images?.at(-1)?.url||'';
   findV.rows=[
-   ...ok('artists').slice(0,2).map(a=>({t:a.name,s:'Artista',img:im(a),r:'›',go:()=>open(discs(a))})),
+   ...ok('artists').slice(0,2).map(a=>({t:a.name,s:'Artista',cara:true,img:im(a),r:'›',go:()=>open(discs(a))})),
    ...tr.map(t=>({t:t.name,s:names(t),img:im(t.album||{}),r:'',go:()=>choose(null,t.uri,{uris:tr.slice(tr.indexOf(t)).map(x=>x.uri)})})),
    ...ok('albums').slice(0,5).map(a=>({t:a.name,s:'Disco, '+names(a),img:im(a),r:'›',go:()=>open(albumV(a))})),
    ...ok('playlists').slice(0,5).map(p=>({t:p.name,s:'Playlist',img:im(p),r:'›',go:()=>open(listV(p))}))];
@@ -274,7 +275,7 @@ function draw(){
   h=`<div class="now"><div class="top">${s.img?`<img src="${esc(s.img)}" alt="Carátula">`:'<span></span>'}<div><strong>${esc(s.name)}</strong><small>${esc(s.by)}</small><small>${esc(s.album)}</small><small>${mix()?'Aleatorio'+(mix()===2?' inteligente':''):''}${mix()&&P.repeat!=='off'?', ':''}${P.repeat!=='off'?'Repite '+reps[P.repeat]:''}</small>${s.link?`<a href="${esc(s.link)}" target="_blank" rel="noopener">Abrir en Spotify</a>`:''}</div></div><div><div class="meta"><span id="lab"></span><span id="val"></span></div><div class="track"><div id="fill"></div></div></div></div>`}
  else{const it=f.v.items();f.i=Math.min(f.i,it.length-1);const H=$('view').clientHeight,n=Math.max(3,Math.floor(H/46)),off=Math.max(0,Math.min(f.i-(n>>1),it.length-n)),sel=it[f.i];
   $('view').style.setProperty('--rh',Math.floor(H/n)+'px');
-  const rows=it.slice(off,off+n).map((x,k)=>`<button class="row${off+k===f.i?' on':''}" data-i="${off+k}" tabindex="-1"><span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span><i>${esc(x.r)}</i></button>`).join('');
+  const rows=it.slice(off,off+n).map((x,k)=>`<button class="row${off+k===f.i?' on':''}" data-i="${off+k}" tabindex="-1">${f.v.find&&x.img!=null?`<em class="th${x.cara?' cara':''}">${x.img?`<img src="${esc(x.img)}" alt="">`:''}</em>`:''}<span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span><i>${esc(x.r)}</i></button>`).join('');
   const pic=sel.img??(sel.ic==='nota'?P.track?.img:'');
   h=sel.ic||!f.v.find&&f.v.rows?.some(x=>x.img!=null)?`<div class="split"><div>${rows}</div><aside>${pic?`<img src="${esc(pic)}" alt="">`:icon(sel.ic||'lista')}</aside></div>`:rows}
  if(h!==drawn)$('view').innerHTML=drawn=h;tick()}
