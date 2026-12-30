@@ -200,25 +200,28 @@ function wall(w,t){const a=mixc(t.l,t.e,.13),b=mixc(t.l,t.c,.2),c=mixc(t.l,t.e,.
 S.my={...themes[0],n:'mío',...S.my};
 const theme=()=>S.color==='mío'?S.my:themes.find(t=>t.n===S.color)||themes[0];
 let foto=get('rulo_foto','');
+// La foto queda guardada aunque se use un fondo dibujado
+const conFoto=()=>!!foto&&S.usa!==false;
 function dress(){const t=theme(),dark=lum(t.k)<.3,st=document.documentElement.style,set=(k,v)=>st.setProperty('--'+k,v);
  const edge=mixc(t.c,'#000000',.24),pad=mixc(t.k,dark?'#ffffff':'#000000',dark?.13:.08);
  set('case',t.c);set('edge',edge);set('ct',over(edge));set('knob',t.k);set('pad',pad);set('padlow',mixc(t.k,'#000000',dark?.35:.22));set('padink',over(pad));set('mark',mixc(t.k,over(t.k),.3));
  set('lcd',t.l);set('txt',over(t.l));set('sel',t.e);set('selt',over(t.e));set('font',`"${t.f}"`);
- const v=t.l+(lum(t.l)<.2?'b3':'cc');set('wall',foto?`linear-gradient(${v},${v}),url("${foto}")`:wall(t.w,t));
+ const v=t.l+(lum(t.l)<.2?'b3':'cc');set('wall',conFoto()?`linear-gradient(${v},${v}),url("${foto}")`:wall(t.w,t));
  document.querySelector('meta[name=theme-color]').content=t.c;put('rulo_s',S)}
 const swatch=t=>()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" width="68" height="100" rx="13" fill="${t.c}"/><rect x="22" y="7" width="56" height="36" rx="5" fill="${t.l}" stroke="#2b1a1c" stroke-width="2"/><rect x="24" y="13" width="30" height="7" rx="3" fill="${t.e}"/><path d="M27 27h22M27 34h16" stroke="${over(t.l)}" stroke-width="3"/><circle cx="50" cy="71" r="23" fill="${t.k}"/><circle cx="50" cy="71" r="8" fill="${t.c}"/></svg>`;
 const cap=x=>x[0].toUpperCase()+x.slice(1);
-const themesV={t:'Temas',items:()=>[...themes.map(t=>({t:cap(t.n),r:S.color===t.n?'puesto':'',pic:swatch(t),go(){S.color=t.n;dress()}})),
+const themesV={t:'Temas',items:()=>[...themes.map(t=>({t:cap(t.n),r:S.color===t.n?'puesto':'',pic:swatch(t),go(){S.color=t.n;S.usa=false;dress()}})),
  {t:'Arma el tuyo',r:S.color==='mío'?'puesto':'›',pic:swatch(S.my),go(){if(S.color!=='mío'){S.my={...theme(),n:'mío'};S.color='mío';dress()}push(mineV)}},
+ ...(foto?[{t:'Mi foto de fondo',ic:'pincel',r:conFoto()?'puesta':'poner',go(){S.usa=!conFoto();dress()}}]:[]),
  {t:foto?'Cambiar foto':'Foto de fondo',ic:'pincel',r:'+',go:()=>$('foto').click()},...(foto?[{t:'Quitar foto',ic:'pincel',r:'',go(){foto='';localStorage.removeItem('rulo_foto');dress()}}]:[])]};
 const cyc=(l,x)=>l[(l.indexOf(x)+1)%l.length];
 const color=k=>{const c=$('col');c.value=S.my[k];c.oninput=()=>{S.my[k]=c.value;dress();draw()};c.click()};
 const mineV={t:'Arma el tuyo',items:()=>[...[['Aparato','c'],['Rueda','k'],['Pantalla','l'],['Selección','e']].map(([t,k])=>({t,r:'color',pic:swatch(S.my),go:()=>color(k)})),
- {t:'Letra',r:S.my.f.split(' ')[0],pic:swatch(S.my),go(){S.my.f=cyc(fonts,S.my.f);dress()}},{t:'Dibujo',r:foto?'hay foto':S.my.w,pic:swatch(S.my),go(){S.my.w=cyc(walls,S.my.w);dress()}}]};
+ {t:'Letra',r:S.my.f.split(' ')[0],pic:swatch(S.my),go(){S.my.f=cyc(fonts,S.my.f);dress()}},{t:'Dibujo',r:conFoto()?'mi foto':S.my.w,pic:swatch(S.my),go(){if(conFoto())S.usa=false;else S.my.w=cyc(walls,S.my.w);dress()}}]};
 // La foto se achica y se queda en este aparato
 $('foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const b=await createImageBitmap(f),k=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
-  foto=c.toDataURL('image/jpeg',.8);dress();try{put('rulo_foto',foto);say('Foto puesta')}catch{say('Quedó puesta, pero no se pudo guardar')}}catch{say('No pude abrir esa foto')}};
+  foto=c.toDataURL('image/jpeg',.8);S.usa=true;dress();try{put('rulo_foto',foto);say('Foto puesta')}catch{say('Quedó puesta, pero no se pudo guardar')}}catch{say('No pude abrir esa foto')}};
 
 /* Sensación de aparato */
 let ac=null,lock=null,sleep=0;
