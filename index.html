@@ -4,9 +4,9 @@
 <title>Rulo con Spotify</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--case:#d93f2a;--edge:#a92c1b;--ink:#2b1a1c;--knob:#f4ead6;--mark:#2b1a1c55;--lcd:#fff6e4;--sel:#2f5d62}
-[data-case=menta]{--case:#8fcbb4;--edge:#6aa991;--knob:#2f5d62;--mark:#0005;--sel:#d93f2a}
-[data-case=uva]{--case:#5b3a63;--edge:#3d2445;--knob:#f0b9a8;--sel:#5b3a63}
+:root{color-scheme:light;--case:#d93f2a;--edge:#a92c1b;--ink:#2b1a1c;--knob:#f4ead6;--pad:#e6d8bb;--padlow:#cbb98f;--padink:#5a3a2c;--mark:#2b1a1c55;--lcd:#fff6e4;--sel:#2f5d62}
+[data-case=menta]{--case:#8fcbb4;--edge:#6aa991;--knob:#2f5d62;--pad:#3f7379;--padlow:#1f4448;--padink:#e9f6f0;--mark:#0005;--sel:#d93f2a}
+[data-case=uva]{--case:#5b3a63;--edge:#3d2445;--knob:#f0b9a8;--pad:#e2a391;--padlow:#c07f6d;--padink:#4a2440;--sel:#5b3a63}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:var(--case);color:var(--ink);font:16px/1.4 Lexend,system-ui,sans-serif}
@@ -33,7 +33,7 @@ aside img,aside svg{width:100%;max-height:100%;aspect-ratio:1;object-fit:contain
 #dial{position:relative;width:min(94cqw,calc(100cqh - 66px));margin-top:58px;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;box-shadow:7px 9px 0 var(--edge)}
 #dial>svg{width:100%;height:100%;display:block}
 #ok{position:absolute;inset:33%;border:0;border-radius:50%;background:var(--case);color:#fff;box-shadow:inset 5px 6px 0 var(--edge);font:700 20px Lexend,sans-serif;cursor:pointer}[data-case=menta] #ok{color:var(--ink)}
-.k{position:absolute;width:22%;height:17%;border:0;border-radius:34%;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;touch-action:none}
+.k{position:absolute;width:22%;height:17%;border:0;border-radius:34%;background:var(--pad);color:var(--padink);box-shadow:inset 0 -4px 0 var(--padlow);cursor:pointer;display:grid;place-items:center;touch-action:none}
 .k svg{width:38%;fill:currentColor;pointer-events:none}#back{left:39%;top:12%}#play{left:39%;bottom:12%}#prev{left:9%;top:41.5%}#next{right:9%;top:41.5%}
 .c{position:absolute;top:0;min-height:48px;max-width:48%;border:0;border-radius:24px;background:var(--edge);color:#fff;font:500 14px/1.15 Lexend,sans-serif;padding:6px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left}
 .c svg{width:20px;flex:none;fill:currentColor}#find{left:0}#mix{right:0}.c.on{background:var(--ink)}[data-case=menta] .c{color:var(--ink)}[data-case=menta] .c.on{color:#fff}
