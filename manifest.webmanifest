@@ -8,17 +8,17 @@
   "fullscreen",
   "standalone"
  ],
- "background_color": "#d93f2a",
- "theme_color": "#d93f2a",
+ "background_color": "#6d3fb5",
+ "theme_color": "#6d3fb5",
  "icons": [
   {
-   "src": "icono.png",
+   "src": "icono.png?v=2",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icono.png",
+   "src": "icono.png?v=2",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
