@@ -1,6 +1,6 @@
 {
- "name": "Rulo",
- "short_name": "Rulo",
+ "name": "mp3",
+ "short_name": "mp3",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
