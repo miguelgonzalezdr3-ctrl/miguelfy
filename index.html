@@ -1,78 +1,71 @@
 <!DOCTYPE html>
-<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d93f2a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.png">
 <title>Rulo con Spotify</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#d93f2a;--case:#f4ead6;--edge:#cdbd9d;--ink:#2b1a1c;--knob:#2f5d62;--lcd:#dcebc8}
-[data-case=menta]{--case:#bfe3d3;--edge:#8dbba7;--knob:#d93f2a}
-[data-case=uva]{--case:#5b3a63;--edge:#3d2445;--knob:#f0b9a8}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
-main{min-height:100%;max-width:980px;margin:auto;padding:24px 16px;display:grid;grid-template-columns:minmax(0,350px) minmax(0,380px);gap:clamp(28px,7vw,90px);align-items:center;justify-content:center}
-h1{font-size:46px;line-height:1.05;margin:0 0 12px}p{margin:0 0 16px}
-dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}dt{font-weight:700}dd{margin:0}
-#dev{width:100%;max-width:350px;justify-self:center;background:var(--case);border-radius:34px 34px 34px 110px;padding:20px 20px 26px;box-shadow:inset -7px -9px 0 var(--edge),inset 3px 3px 0 #ffffff80,16px 20px 0 #0000002e;user-select:none;-webkit-user-select:none}
-#scr{height:252px;background:var(--lcd);color:#1d3325;border:9px solid #2b1a1c;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-#bar{display:flex;justify-content:space-between;gap:8px;padding:5px 11px;font-size:13px;font-weight:700;border-bottom:2px solid #1d3325}
-#bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#view{flex:1;overflow:hidden;position:relative}
-.row{display:flex;width:100%;height:39px;align-items:center;justify-content:space-between;gap:8px;border:0;background:none;color:inherit;font:500 15px Lexend,system-ui,sans-serif;padding:0 11px;text-align:left;cursor:pointer}
-.row b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row i{font-style:normal;font-size:13px;flex:none}
-.row.on{background:#1d3325;color:var(--lcd)}
-.now{height:100%;padding:11px;display:flex;flex-direction:column;justify-content:space-between}
-.top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}.top svg{width:96px;height:96px;border-radius:8px;display:block}
-.top strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}.top small{font-size:13px;display:block}
-.fav{border:0;background:none;color:inherit;font:500 13px Lexend,sans-serif;padding:0;height:44px;cursor:pointer;text-decoration:underline}
-.track{height:12px;border:2px solid #1d3325;border-radius:6px;overflow:hidden}.track div{height:100%;background:#1d3325}
-.meta{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
-#dial{position:relative;width:204px;height:204px;margin:20px auto 16px;border-radius:50%;touch-action:none;cursor:grab;box-shadow:5px 7px 0 var(--edge)}
+:root{color-scheme:light;--case:#d93f2a;--edge:#a92c1b;--ink:#2b1a1c;--knob:#f4ead6;--mark:#2b1a1c55;--lcd:#fff6e4;--sel:#2f5d62}
+[data-case=menta]{--case:#8fcbb4;--edge:#6aa991;--knob:#2f5d62;--mark:#0005;--sel:#d93f2a}
+[data-case=uva]{--case:#5b3a63;--edge:#3d2445;--knob:#f0b9a8;--sel:#5b3a63}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--case);color:var(--ink);font:16px/1.4 Lexend,system-ui,sans-serif}
+#dev{height:100dvh;display:grid;grid-template-rows:minmax(0,46fr) minmax(0,54fr);gap:14px;background:var(--case);user-select:none;-webkit-user-select:none;
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#scr{background:var(--lcd);border:8px solid var(--ink);border-radius:22px 22px 22px 44px;overflow:hidden;display:flex;flex-direction:column}
+#bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding:7px 14px;font-size:14px;font-weight:700}
+#ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bat{text-align:right}#bar.av{grid-template-columns:minmax(0,1fr)}.av #hora,.av #bat{display:none}
+#view{flex:1;min-height:0;margin-bottom:12px;overflow:hidden}
+.split{height:100%;display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr)}.split>aside{display:grid;place-items:center;padding:10px}
+aside img,aside svg{width:100%;max-height:100%;aspect-ratio:1;object-fit:contain;border-radius:6px}aside{height:100%;overflow:hidden}
+.row{display:flex;width:100%;height:var(--rh,44px);align-items:center;justify-content:space-between;gap:8px;border:0;background:none;color:inherit;font:500 16px/1.2 Lexend,system-ui,sans-serif;padding:0 14px;text-align:left;cursor:pointer}
+.row span{overflow:hidden}.row b,.row small{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{font-size:13px;opacity:.75}.row i{font-style:normal;font-size:13px;flex:none}
+.row.on{background:var(--sel);color:#fff;border-radius:0 22px 22px 0}
+.now{height:100%;padding:6px 14px 2px 22px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.top{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:14px;align-items:center;min-height:0;height:100%}
+.top img{width:100%;height:100%;object-fit:contain;border-radius:6px;min-height:0}.top>div{overflow:hidden;max-height:100%}
+.top strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:19px;line-height:1.15;overflow-wrap:anywhere}
+.top small{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top a{color:inherit;font-size:13px;display:inline-block;padding:10px 0}
+.track{height:10px;background:#2b1a1c2e;border-radius:5px;overflow:hidden}.track div{height:100%;background:var(--sel)}
+.meta{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.hola{padding:12px 20px;font-weight:500;font-size:20px;margin:0}
+#ctl{position:relative;width:100%;height:100%;max-width:560px;justify-self:center;container-type:size;display:grid;place-items:center}
+#dial{position:relative;width:min(78cqw,86cqh);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;box-shadow:7px 9px 0 var(--edge)}
 #dial>svg{width:100%;height:100%;display:block}
-#ok{position:absolute;inset:33%;border:0;border-radius:50%;background:var(--case);color:var(--ink);box-shadow:inset -3px -4px 0 var(--edge);font:700 15px Lexend,sans-serif;cursor:pointer}
-[data-case=uva] #ok{color:#fff}
-.keys{display:flex;justify-content:center;gap:8px;padding-left:18px}
-.keys button{width:58px;height:44px;border:0;border-radius:22px;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
-.keys svg{width:20px;fill:currentColor}
-button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #3a7bff;outline-offset:2px}.row:focus-visible{outline-offset:-3px}
-@media(max-width:680px){main{grid-template-columns:minmax(0,1fr);align-content:start}h1{font-size:36px}section{max-width:350px;justify-self:center}}
-summary{min-height:44px;cursor:pointer;padding:10px 0}[hidden]{display:none!important}
-.top img{width:96px;height:96px;object-fit:contain;border-radius:4px;display:block}.top a{color:inherit;font-size:13px;display:inline-block;padding:10px 0}
-.hola{padding:20px 14px;font-weight:500}ol{padding-left:22px;margin:0 0 16px}li{margin-bottom:10px}section a{color:#fff}
+#ok{position:absolute;inset:33%;border:0;border-radius:50%;background:var(--case);color:#fff;box-shadow:inset 5px 6px 0 var(--edge);font:700 20px Lexend,sans-serif;cursor:pointer}[data-case=menta] #ok{color:var(--ink)}
+.k{position:absolute;width:58px;height:58px;border:0;border-radius:20px;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
+.k svg{width:22px;fill:currentColor}#back{left:0;top:0}#play{right:0;top:0}#prev{left:0;bottom:0}#next{right:0;bottom:0}
+#setup{overflow-y:auto;color:#fff;max-width:560px;width:100%;justify-self:center;padding:4px 6px;user-select:text;-webkit-user-select:text}[data-case=menta] #setup{color:var(--ink)}
+#setup p{margin:0 0 10px}#setup a{color:inherit}ol{padding-left:22px;margin:0 0 12px}li{margin-bottom:8px}summary{min-height:44px;cursor:pointer;padding:10px 0}
 code{display:block;background:#0003;padding:8px 10px;border-radius:8px;margin:6px 0;overflow-wrap:anywhere;user-select:all}
-form{display:grid;gap:8px}input{font:16px Lexend,sans-serif;height:46px;border:0;border-radius:12px;padding:0 12px;width:100%;background:#fff;color:#2b1a1c}
-.b{font:700 16px Lexend,sans-serif;min-height:46px;border:0;border-radius:23px;background:#2b1a1c;color:#fff;cursor:pointer;padding:0 18px}#err{font-weight:700;margin:0}
+form{display:grid;gap:8px;margin-bottom:8px}input{font:16px Lexend,sans-serif;height:46px;border:0;border-radius:12px;padding:0 12px;width:100%;background:#fff;color:#2b1a1c}
+.b{font:700 17px Lexend,sans-serif;min-height:50px;border:0;border-radius:25px;background:var(--ink);color:#fff;cursor:pointer;padding:0 18px}#err{font-weight:700}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #3a7bff;outline-offset:2px}.row:focus-visible{outline-offset:-3px}
+@media(orientation:landscape){#dev{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,56fr) minmax(0,44fr)}}
 </style></head><body>
-<main>
-<div id="dev">
- <div id="scr"><div id="bar"><span id="ttl"></span><span id="st"></span></div><div id="view"></div></div>
- <div id="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="knob"></g></svg><button id="ok">OK</button></div>
- <div class="keys">
-  <button id="back" aria-label="Volver"><svg viewBox="0 0 20 20"><path d="M9 2v5h4a5 5 0 0 1 0 10H5v-3h8a2 2 0 0 0 0-4H9v5L1 8.500z"/></svg></button>
-  <button id="prev" aria-label="Anterior"><svg viewBox="0 0 20 20"><path d="M2 3h3v14H2zM18 3v14L6 10z"/></svg></button>
-  <button id="play" aria-label="Tocar o pausar"><svg viewBox="0 0 20 20"><path d="M1 3l9 7-9 7zM12 3h3v14h-3zM16.500 3h3v14h-3z"/></svg></button>
-  <button id="next" aria-label="Siguiente"><svg viewBox="0 0 20 20"><path d="M15 3h3v14h-3zM2 3l12 7-12 7z"/></svg></button>
- </div>
+<main id="dev">
+<div id="scr"><div id="bar"><span id="ttl"></span><span id="hora"></span><span id="bat"></span></div><div id="view"></div></div>
+<div id="ctl"><div id="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="knob"></g></svg><button id="ok">OK</button></div>
+<button class="k" id="back" aria-label="Volver"><svg viewBox="0 0 20 20"><path d="M9 2v5h4a5 5 0 0 1 0 10H5v-3h8a2 2 0 0 0 0-4H9v5L1 8.500z"/></svg></button>
+<button class="k" id="prev" aria-label="Anterior"><svg viewBox="0 0 20 20"><path d="M2 3h3v14H2zM18 3v14L6 10z"/></svg></button>
+<button class="k" id="play" aria-label="Tocar o pausar"><svg viewBox="0 0 20 20"><path d="M1 3l9 7-9 7zM12 3h3v14h-3zM16.500 3h3v14h-3z"/></svg></button>
+<button class="k" id="next" aria-label="Siguiente"><svg viewBox="0 0 20 20"><path d="M15 3h3v14h-3zM2 3l12 7-12 7z"/></svg></button>
 </div>
-<section><h1>Rulo</h1>
-<div id="setup"><p>Aprieta «Conectar Spotify» y aparecen tus playlists. Necesitas Spotify Premium.</p>
+<div id="setup"><p id="err" role="alert"></p><p>Aprieta «Conectar Spotify» y aparecen tus playlists. Necesitas Spotify Premium.</p>
 <details><summary>Cómo se configuró la app de Spotify</summary><ol><li>Entra a <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com</a> y crea una app. El nombre no puede partir con «Spot».</li>
 <li>En «Redirect URIs» pega esta dirección tal cual:<code id="uri"></code><button class="b" id="copy" type="button">Copiar</button></li>
 <li>Marca «Web API» y «Web Playback SDK», guarda y copia el Client ID.</li></ol></details>
-<form id="form"><label for="cid">Client ID (nunca el Client Secret)</label><input id="cid" autocomplete="off" spellcheck="false"><button class="b">Conectar Spotify</button><p id="err" role="alert"></p></form></div>
-<dl id="help" hidden><dt>Rueda</dt><dd>Recorre el menú. Mientras suena un tema, cambia el volumen.</dd>
-<dt>OK</dt><dd>Elige. Mientras suena un tema, pasa de volumen a adelantar.</dd>
-<dt>¿Dónde suena?</dt><dd>Aquí mismo o en otro aparato que tenga Spotify abierto.</dd>
-<dt>Teclado</dt><dd>Flechas, Enter, Escape y espacio.</dd></dl>
-</section>
+<form id="form"><label for="cid">Client ID (nunca el Client Secret)</label><input id="cid" autocomplete="off" spellcheck="false"><button class="b">Conectar Spotify</button></form></div>
 </main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},put=(k,v)=>{localStorage[k]=JSON.stringify(v)};
 const REDIR=location.origin+location.pathname,API='https://api.spotify.com/v1',ACC='https://accounts.spotify.com';
 const SCOPE='streaming user-read-email user-read-private playlist-read-private playlist-read-collaborative user-library-read user-read-playback-state user-modify-playback-state';
-const S={color:'crema',vol:.6,...get('rulo_s',{})};
+const S={color:'tomate',vol:.6,full:true,...get('rulo_s',{})};
 // El Client ID es público; el Client Secret no se usa ni va aquí
 const CID='d33d6906432a4a03b2cd45c04010fa49';
+if(S.color==='crema')S.color='tomate';
 let tok=get('rulo_tok',null),mode='vol',msg='',player=null,sdkId='',dev='',refreshing=null;
 // Lo que suena: pos vale en el instante at
 let P={track:null,paused:true,pos:0,dur:0,at:0,shuffle:false,repeat:'off'};
@@ -109,33 +102,36 @@ async function api(path,method='GET',body,again){
 }
 
 /* Menús */
-const track=t=>t&&{uri:t.uri,name:t.name,by:(t.artists||[]).map(a=>a.name).join(', ')||t.show?.name||'',img:(t.album?.images||t.images||[])[0]?.url,link:t.external_urls?.spotify||''};
+const track=t=>t&&{uri:t.uri,name:t.name,by:(t.artists||[]).map(a=>a.name).join(', ')||t.show?.name||'',album:t.album?.name||'',img:(t.album?.images||t.images||[])[0]?.url,link:t.external_urls?.spotify||''};
 // Lista que se va cargando por páginas
 function paged(t,url,map){
- const v={t,rows:[],next:url,busy:false,err:'',items(){return[...v.rows.map((x,i)=>({t:x.t,r:x.r,go:()=>x.go(i)})),...(v.err?[{t:v.err,r:'reintentar',go(){v.err='';v.more()}}]:v.busy?[{t:'Cargando…',go(){}}]:v.next?[{t:'Ver más',go:()=>v.more()}]:v.rows.length?[]:[{t:'Aquí no hay nada',go:back}])]},
+ const v={t,rows:[],next:url,busy:false,err:'',items(){return[...v.rows.map((x,i)=>({...x,go:()=>x.go(i)})),...(v.err?[{t:v.err,r:'reintentar',go(){v.err='';v.more()}}]:v.busy?[{t:'Cargando…',go(){}}]:v.next?[{t:'Ver más',go:()=>v.more()}]:v.rows.length?[]:[{t:'Aquí no hay nada',go:back}])]},
  async more(){if(v.busy||!v.next)return;v.busy=true;draw();
   try{const j=await api(v.next);(j.items||[]).forEach((x,k)=>{const m=map(x,(j.offset||0)+k,v);if(m)v.rows.push(m)});v.next=j.next}catch(e){v.err=e.message}
   v.busy=false;draw()}};
  return v}
 const open=v=>{push(v);v.more?.()};
-const ctx=(name,url,uri,pick)=>paged(name,url,(x,pos)=>{const t=pick(x);return t&&{t:t.name,r:'',go:()=>playIt({context_uri:uri,offset:{position:pos}})}});
-const lists=()=>paged('Mis playlists','/me/playlists?limit=50',p=>p&&{t:p.name,r:String((p.items||p.tracks)?.total??'›'),go:()=>open(ctx(p.name,`/playlists/${p.id}/items?limit=50`,p.uri,x=>x.item||x.track))});
-const liked=()=>paged('Me gusta','/me/tracks?limit=50',(x,_,v)=>x.track&&{t:x.track.name,r:'',uri:x.track.uri,go:i=>playIt({uris:v.rows.slice(i,i+100).map(r=>r.uri)})});
-const albums=()=>paged('Mis álbumes','/me/albums?limit=50',({album:a})=>a&&{t:a.name,r:'›',go:()=>open(ctx(a.name,`/albums/${a.id}/tracks?limit=50`,a.uri,x=>x))});
+const ctx=(name,url,uri,pick)=>paged(name,url,(x,pos)=>{const t=pick(x);return t&&{t:t.name,s:(t.artists||[]).map(a=>a.name).join(', '),r:'',go:()=>playIt({context_uri:uri,offset:{position:pos}})}});
+const lists=()=>paged('Mis playlists','/me/playlists?limit=50',p=>p&&{t:p.name,img:p.images?.[0]?.url||'',r:String((p.items||p.tracks)?.total??'›'),go:()=>open(ctx(p.name,`/playlists/${p.id}/items?limit=50`,p.uri,x=>x.item||x.track))});
+const liked=()=>paged('Me gusta','/me/tracks?limit=50',(x,_,v)=>x.track&&{t:x.track.name,s:x.track.artists.map(a=>a.name).join(', '),r:'',uri:x.track.uri,go:i=>playIt({uris:v.rows.slice(i,i+100).map(r=>r.uri)})});
+const albums=()=>paged('Mis álbumes','/me/albums?limit=50',({album:a})=>a&&{t:a.name,img:a.images?.[0]?.url||'',r:'›',go:()=>open(ctx(a.name,`/albums/${a.id}/tracks?limit=50`,a.uri,x=>x))});
 function devices(){const v={t:'¿Dónde suena?',l:null,items:()=>v.l?[...v.l.map(d=>({t:d.id===sdkId?'Este aparato':d.name,r:d.id===dev?'aquí':'',go:()=>pick(d.id)})),{t:'Buscar de nuevo',go:v.more}]:[{t:'Buscando…',go(){}}],
  async more(){v.l=null;draw();try{v.l=((await api('/me/player/devices'))?.devices||[]).filter(d=>d.id&&!d.is_restricted)}catch(e){msg=e.message;v.l=[]}
   if(sdkId&&!v.l.some(d=>d.id===sdkId))v.l.unshift({id:sdkId});draw()}};return v}
 async function pick(id){dev=id;if(P.track)await cmd(()=>api('/me/player','PUT',{device_ids:[id],play:!P.paused}));back();sync(900)}
-const colors=['crema','menta','uva'],reps={off:'no',context:'lista',track:'tema'};
+const colors=['tomate','menta','uva'],reps={off:'no',context:'lista',track:'tema'};
 const settings={t:'Ajustes',items:()=>[
  {t:'Aleatorio',r:P.shuffle?'sí':'no',go(){P.shuffle=!P.shuffle;cmd(()=>api('/me/player/shuffle?state='+P.shuffle+at(),'PUT'))}},
  {t:'Repetir',r:reps[P.repeat],go(){const k=Object.keys(reps);P.repeat=k[(k.indexOf(P.repeat)+1)%3];cmd(()=>api('/me/player/repeat?state='+P.repeat+at(),'PUT'))}},
  {t:'Color',r:S.color,go(){S.color=colors[(colors.indexOf(S.color)+1)%3];put('rulo_s',S)}},
+ {t:'Pantalla completa',r:S.full?'sí':'no',go(){S.full=!S.full;put('rulo_s',S);S.full?full():document.fullscreenElement&&document.exitFullscreen()}},
+ {t:'Ayuda',r:'›',go:()=>push(help)},
  {t:'Cerrar sesión',go:()=>logout('')}]};
+const help={t:'Ayuda',items:()=>[['Gira la rueda','para recorrer'],['OK','para elegir'],['Sonando: gira','y cambias el volumen'],['Sonando: OK','y la rueda adelanta'],['Si no suena aquí','ve a ¿Dónde suena?']].map(([t,s])=>({t,s,r:'',go(){}}))};
 const nowV={now:true,t:'Sonando'};
-const root={t:'Rulo',items:()=>[...(P.track?[{t:'Sonando ahora',r:'›',go:openNow}]:[]),
- {t:'Mis playlists',r:'›',go:()=>open(lists())},{t:'Me gusta',r:'›',go:()=>open(liked())},{t:'Mis álbumes',r:'›',go:()=>open(albums())},
- {t:'¿Dónde suena?',r:'›',go:()=>open(devices())},{t:'Ajustes',r:'›',go:()=>push(settings)}]};
+const root={t:'Rulo',items:()=>[...(P.track?[{t:'Sonando ahora',ic:'nota',r:'›',go:openNow}]:[]),
+ {t:'Mis playlists',ic:'lista',r:'›',go:()=>open(lists())},{t:'Me gusta',ic:'cora',r:'›',go:()=>open(liked())},{t:'Mis álbumes',ic:'disco',r:'›',go:()=>open(albums())},
+ {t:'¿Dónde suena?',ic:'parlante',r:'›',go:()=>open(devices())},{t:'Ajustes',ic:'perilla',r:'›',go:()=>push(settings)}]};
 const stack=[{v:root,i:0}],top=()=>stack[stack.length-1];
 function push(v){stack.push({v,i:0});draw()}
 function back(){if(stack.length>1)stack.pop();msg='';draw()}
@@ -181,20 +177,30 @@ function sdk(){
 /* Pantalla */
 const mm=x=>{x=Math.floor(x/1000);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 let drawn='';
+const shapes={nota:'<path d="M38 24l36-8v44a11 9 0 1 1-7-8V32l-22 5v32a11 9 0 1 1-7-8z"/>',lista:'<path d="M20 26h42v9H20zM20 45h42v9H20zM20 64h26v9H20z"/><circle cx="66" cy="69" r="11"/>',cora:'<path d="M50 80C14 56 18 26 35 25c9 0 13 6 15 11 2-5 6-11 15-11 17 1 21 31-15 55z"/>',disco:'<path fill-rule="evenodd" d="M50 16a34 34 0 1 0 .1 0zM50 40a10 10 0 1 1-.1 0z"/>',parlante:'<path d="M18 40h15l20-17v54L33 60H18zM62 36c10 7 10 21 0 28l-4-6c5-4 5-12 0-16zM71 25c18 13 18 37 0 50l-4-6c13-10 13-28 0-38z"/>',perilla:'<path fill-rule="evenodd" d="M50 18a32 32 0 1 0 .1 0zM46 24h8v22h-8z"/>'};
+const icon=k=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--case)"/><path d="M0 78Q40 52 100 70V78a22 22 0 0 1-22 22H22A22 22 0 0 1 0 78z" fill="var(--edge)"/><g fill="#fff6e4">${shapes[k]}</g></svg>`;
+const full=()=>{if(!document.fullscreenElement&&!matchMedia('(display-mode:fullscreen)').matches)document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})};
+const clock=()=>$('hora').textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false});
+clock();setInterval(clock,5000);
+navigator.getBattery?.().then(b=>{const f=()=>$('bat').textContent=Math.round(b.level*100)+'%';f();b.onlevelchange=f}).catch(()=>{});
+addEventListener('resize',()=>{drawn='';draw()});
 function draw(){
  document.documentElement.dataset.case=S.color;
  let f=top();if(f.v.now&&!P.track){stack.pop();f=top()}
- $('ttl').textContent=msg||f.v.t;$('st').textContent=!P.track||msg?'':P.paused?'Pausa':'Tocando';
+ $('ttl').textContent=msg||f.v.t;$('bar').className=msg?'av':'';
  let h;
- if(!tok)h='<p class="hola">Conecta tu Spotify para ver tus playlists.</p>';
+ if(!tok)h='<p class="hola">Hola. Conecta tu Spotify y aquí aparecen tus playlists.</p>';
  else if(f.v.now){const s=P.track;
-  h=`<div class="now"><div class="top">${s.img?`<img src="${esc(s.img)}" alt="Carátula">`:'<span></span>'}<div><strong>${esc(s.name)}</strong><small>${esc(s.by)}</small>${s.link?`<a href="${esc(s.link)}" target="_blank" rel="noopener">Abrir en Spotify</a>`:''}</div></div><div><div class="meta"><span id="lab"></span><span id="val"></span></div><div class="track"><div id="fill"></div></div></div></div>`}
- else{const it=f.v.items();f.i=Math.min(f.i,it.length-1);const off=Math.max(0,Math.min(f.i-2,it.length-5));
-  h=it.slice(off,off+5).map((x,k)=>`<button class="row${off+k===f.i?' on':''}" data-i="${off+k}" tabindex="-1"><b>${esc(x.t)}</b><i>${esc(x.r)}</i></button>`).join('')}
+  h=`<div class="now"><div class="top">${s.img?`<img src="${esc(s.img)}" alt="Carátula">`:'<span></span>'}<div><strong>${esc(s.name)}</strong><small>${esc(s.by)}</small><small>${esc(s.album)}</small><small>${P.shuffle?'Aleatorio':''}${P.shuffle&&P.repeat!=='off'?', ':''}${P.repeat!=='off'?'Repite '+reps[P.repeat]:''}</small>${s.link?`<a href="${esc(s.link)}" target="_blank" rel="noopener">Abrir en Spotify</a>`:''}</div></div><div><div class="meta"><span id="lab"></span><span id="val"></span></div><div class="track"><div id="fill"></div></div></div></div>`}
+ else{const it=f.v.items();f.i=Math.min(f.i,it.length-1);const H=$('view').clientHeight,n=Math.max(3,Math.floor(H/46)),off=Math.max(0,Math.min(f.i-(n>>1),it.length-n)),sel=it[f.i];
+  $('view').style.setProperty('--rh',Math.floor(H/n)+'px');
+  const rows=it.slice(off,off+n).map((x,k)=>`<button class="row${off+k===f.i?' on':''}" data-i="${off+k}" tabindex="-1"><span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span><i>${esc(x.r)}</i></button>`).join('');
+  const pic=sel.img??(sel.ic==='nota'?P.track?.img:'');
+  h=sel.ic||f.v.rows?.some(x=>x.img!=null)?`<div class="split"><div>${rows}</div><aside>${pic?`<img src="${esc(pic)}" alt="">`:icon(sel.ic||'lista')}</aside></div>`:rows}
  if(h!==drawn)$('view').innerHTML=drawn=h;tick()}
 function tick(){if(!$('fill'))return;const v=mode==='vol',p=pos();
- $('lab').textContent=v?'Volumen '+Math.round(S.vol*100):'Adelantar';$('val').textContent=mm(p)+' / '+mm(P.dur);
- $('fill').style.width=(v?S.vol:P.dur?p/P.dur:0)*100+'%'}
+ $('lab').textContent=mm(p)+' / '+mm(P.dur);$('val').textContent=v?'Volumen '+Math.round(S.vol*100):'Rueda: adelantar';
+ $('fill').style.width=(P.dur?p/P.dur:0)*100+'%'}
 setInterval(tick,500);
 function turn(d){if(!tok)return;const f=top();
  if(f.v.now){
@@ -205,10 +211,10 @@ function turn(d){if(!tok)return;const f=top();
 function ok(){if(!tok)return $('cid').focus();msg='';const f=top();if(f.v.now){mode=mode==='vol'?'seek':'vol';tick()}else{f.v.items()[f.i].go();draw()}}
 $('view').onclick=e=>{const b=e.target.closest('.row');if(b){top().i=+b.dataset.i;ok()}};
 // iPhone exige activar el audio dentro de un toque
-$('dev').addEventListener('click',()=>player?.activateElement?.(),true);
+$('dev').addEventListener('click',e=>{player?.activateElement?.();if(tok&&S.full&&!e.target.closest('a'))full()},true);
 const on=f=>()=>tok&&f();
 $('ok').onclick=ok;$('back').onclick=on(back);$('prev').onclick=on(()=>skip(-1));$('next').onclick=on(()=>skip(1));$('play').onclick=on(toggle);
-$('knob').innerHTML='<circle cx="100" cy="100" r="100" fill="var(--knob)"/>'+Array.from({length:40},(_,i)=>`<rect x="98" y="3" width="4" height="13" rx="2" fill="#0004" transform="rotate(${i*9} 100 100)"/>`).join('')+'<circle cx="100" cy="100" r="78" fill="#ffffff1c"/><circle cx="100" cy="43" r="11" fill="#0004"/>';
+$('knob').innerHTML='<circle cx="100" cy="100" r="100" fill="var(--knob)"/>'+Array.from({length:40},(_,i)=>`<rect x="98" y="3" width="4" height="13" rx="2" fill="var(--mark)" transform="rotate(${i*9} 100 100)"/>`).join('')+'<circle cx="100" cy="100" r="78" fill="#ffffff1c"/><circle cx="100" cy="43" r="11" fill="var(--mark)"/>';
 const D=$('dial');let last=null,acc=0,rot=0;
 const ang=e=>{const r=D.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
 const spin=d=>{rot+=d;$('knob').setAttribute('transform',`rotate(${rot} 100 100)`)};
@@ -219,7 +225,7 @@ let wh=0;D.addEventListener('wheel',e=>{e.preventDefault();wh+=e.deltaY;if(Math.
 addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;const b=e.target.closest?.('button,a,summary');const k={ArrowDown:()=>turn(1),ArrowUp:()=>turn(-1),ArrowRight:on(()=>skip(1)),ArrowLeft:on(()=>skip(-1)),Escape:on(back),Enter:b?0:ok,' ':b?0:on(toggle)}[e.key];if(k){e.preventDefault();k()}});
 
 /* Entrada */
-function gate(m=''){$('setup').hidden=!!tok;$('help').hidden=!tok;$('err').textContent=m;$('cid').value=get('rulo_id',CID);draw()}
+function gate(m=''){$('setup').hidden=!!tok;$('ctl').hidden=!tok;$('err').textContent=m;$('cid').value=get('rulo_id',CID);draw()}
 const okHost=window===window.parent&&(location.protocol==='https:'||/^(127\.0\.0\.1|\[::1\])$/.test(location.hostname));
 $('uri').textContent=okHost?REDIR:'Todavía no hay dirección: esto es una vista previa. Sube Rulo a internet y ábrelo desde su link https.';
 $('copy').hidden=$('form').hidden=!okHost;
