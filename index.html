@@ -35,7 +35,7 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}d
 .keys svg{width:20px;fill:currentColor}
 button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #3a7bff;outline-offset:2px}.row:focus-visible{outline-offset:-3px}
 @media(max-width:680px){main{grid-template-columns:minmax(0,1fr);align-content:start}h1{font-size:36px}section{max-width:350px;justify-self:center}}
-[hidden]{display:none!important}
+summary{min-height:44px;cursor:pointer;padding:10px 0}[hidden]{display:none!important}
 .top img{width:96px;height:96px;object-fit:contain;border-radius:4px;display:block}.top a{color:inherit;font-size:13px;display:inline-block;padding:10px 0}
 .hola{padding:20px 14px;font-weight:500}ol{padding-left:22px;margin:0 0 16px}li{margin-bottom:10px}section a{color:#fff}
 code{display:block;background:#0003;padding:8px 10px;border-radius:8px;margin:6px 0;overflow-wrap:anywhere;user-select:all}
@@ -54,10 +54,10 @@ form{display:grid;gap:8px}input{font:16px Lexend,sans-serif;height:46px;border:0
  </div>
 </div>
 <section><h1>Rulo</h1>
-<div id="setup"><p>Conecta tu cuenta una vez y aparecen tus playlists. Necesitas Spotify Premium.</p>
-<ol><li>Entra a <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com</a> y crea una app. El nombre no puede partir con «Spot».</li>
+<div id="setup"><p>Aprieta «Conectar Spotify» y aparecen tus playlists. Necesitas Spotify Premium.</p>
+<details><summary>Cómo se configuró la app de Spotify</summary><ol><li>Entra a <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com</a> y crea una app. El nombre no puede partir con «Spot».</li>
 <li>En «Redirect URIs» pega esta dirección tal cual:<code id="uri"></code><button class="b" id="copy" type="button">Copiar</button></li>
-<li>Marca «Web API» y «Web Playback SDK», guarda y copia el Client ID.</li></ol>
+<li>Marca «Web API» y «Web Playback SDK», guarda y copia el Client ID.</li></ol></details>
 <form id="form"><label for="cid">Client ID (nunca el Client Secret)</label><input id="cid" autocomplete="off" spellcheck="false"><button class="b">Conectar Spotify</button><p id="err" role="alert"></p></form></div>
 <dl id="help" hidden><dt>Rueda</dt><dd>Recorre el menú. Mientras suena un tema, cambia el volumen.</dd>
 <dt>OK</dt><dd>Elige. Mientras suena un tema, pasa de volumen a adelantar.</dd>
@@ -71,6 +71,8 @@ const get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},put
 const REDIR=location.origin+location.pathname,API='https://api.spotify.com/v1',ACC='https://accounts.spotify.com';
 const SCOPE='streaming user-read-email user-read-private playlist-read-private playlist-read-collaborative user-library-read user-read-playback-state user-modify-playback-state';
 const S={color:'crema',vol:.6,...get('rulo_s',{})};
+// El Client ID es público; el Client Secret no se usa ni va aquí
+const CID='d33d6906432a4a03b2cd45c04010fa49';
 let tok=get('rulo_tok',null),mode='vol',msg='',player=null,sdkId='',dev='',refreshing=null;
 // Lo que suena: pos vale en el instante at
 let P={track:null,paused:true,pos:0,dur:0,at:0,shuffle:false,repeat:'off'};
@@ -217,7 +219,7 @@ let wh=0;D.addEventListener('wheel',e=>{e.preventDefault();wh+=e.deltaY;if(Math.
 addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;const b=e.target.closest?.('button,a,summary');const k={ArrowDown:()=>turn(1),ArrowUp:()=>turn(-1),ArrowRight:on(()=>skip(1)),ArrowLeft:on(()=>skip(-1)),Escape:on(back),Enter:b?0:ok,' ':b?0:on(toggle)}[e.key];if(k){e.preventDefault();k()}});
 
 /* Entrada */
-function gate(m=''){$('setup').hidden=!!tok;$('help').hidden=!tok;$('err').textContent=m;$('cid').value=get('rulo_id','');draw()}
+function gate(m=''){$('setup').hidden=!!tok;$('help').hidden=!tok;$('err').textContent=m;$('cid').value=get('rulo_id',CID);draw()}
 const okHost=window===window.parent&&(location.protocol==='https:'||/^(127\.0\.0\.1|\[::1\])$/.test(location.hostname));
 $('uri').textContent=okHost?REDIR:'Todavía no hay dirección: esto es una vista previa. Sube Rulo a internet y ábrelo desde su link https.';
 $('copy').hidden=$('form').hidden=!okHost;
